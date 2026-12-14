@@ -2112,7 +2112,7 @@
         } else {
           var img = document.createElement('img');
           img.src = s.src;
-          img.alt = dados.nome + ' — foto ' + (i + 1);
+          img.alt = dados.nome + ', conjunto fitness feminino MESQ. — foto ' + (i + 1);
           img.loading = 'lazy';
           img.decoding = 'async';
           card.appendChild(img);
@@ -2144,7 +2144,7 @@
           if (now - lastTap1 < 300) {
             var topo = Array.from(wrap.querySelectorAll('.kit-card')).pop();
             var media = topo ? topo.querySelector('img, video') : null;
-            if (media) abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO');
+            if (media) abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO', media.alt);
             e.preventDefault();
             lastTap1 = 0;
             return;
@@ -2194,7 +2194,7 @@
     }
 
     /* ── zoom fullscreen (exposta globalmente para sec2) ── */
-    window.abrirZoom = function abrirZoom(src, isVideo) {
+    window.abrirZoom = function abrirZoom(src, isVideo, alt) {
       /* um zoom por vez — evita overlays empilhados */
       if (document.getElementById('zoomOverlay')) return;
       var focoAnterior = document.activeElement;
@@ -2212,7 +2212,7 @@
       } else {
         el = document.createElement('img');
         el.src = src;
-        el.alt = 'Foto ampliada do produto';
+        el.alt = alt ? alt + ' (ampliada)' : 'Foto ampliada do produto';
         el.style.cssText = 'max-width:96vw;max-height:90vh;border-radius:12px;object-fit:contain;';
       }
       var fechar = document.createElement('button');
@@ -2520,7 +2520,7 @@
       var wrap = document.getElementById('kitStack');
       var topo = Array.from(wrap.querySelectorAll('.kit-card')).pop();
       var media = topo ? topo.querySelector('img, video') : null;
-      if (media) abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO');
+      if (media) abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO', media.alt);
     });
 
     /* textos globais do painel */
@@ -2612,7 +2612,7 @@
         } else {
           var img = document.createElement('img');
           img.src = s.src;
-          img.alt = dados.nome + ' — foto ' + (indice + 1);
+          img.alt = dados.nome + ', conjunto fitness feminino MESQ. — foto ' + (indice + 1);
           img.loading = 'lazy';
           img.decoding = 'async';
           card.appendChild(img);
@@ -2640,7 +2640,7 @@
           if (now - lastTap2 < 300) {
             var topo = Array.from(wrap.querySelectorAll('.kit-card')).pop();
             var media = topo ? topo.querySelector('img, video') : null;
-            if (media) window.abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO');
+            if (media) window.abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO', media.alt);
             e.preventDefault();
             lastTap2 = 0;
             return;
@@ -2833,7 +2833,7 @@
       var wrap = document.getElementById('kitStack2');
       var topo = Array.from(wrap.querySelectorAll('.kit-card')).pop();
       var media = topo ? topo.querySelector('img, video') : null;
-      if (media) window.abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO');
+      if (media) window.abrirZoom(media.src || media.currentSrc, media.tagName === 'VIDEO', media.alt);
     });
 
     ativarKit2(ORDEM2[0]);
